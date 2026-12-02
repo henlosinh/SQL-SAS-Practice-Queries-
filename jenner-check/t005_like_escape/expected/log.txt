@@ -1,0 +1,89 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname orion ".";
+NOTE: Library ORION assigned path=..
+4          data orion.Employee_Payroll;
+5           infile datalines dsd; length Employee_Gender $1 Marital_Status $1;
+6           input Employee_ID Employee_Gender $ Marital_Status $ Salary;
+7          datalines;
+14         ;
+15         run;
+NOTE: DATA ORION.EMPLOYEE_PAYROLL
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.EMPLOYEE_PAYROLL has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         data orion.Staff;
+17          infile datalines dsd; length Job_Title $30;
+18          input Employee_ID Salary Job_Title :$30.;
+19         datalines;
+28         ;
+29         run;
+NOTE: DATA ORION.STAFF
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set ORION.STAFF has 8 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30         data orion.Employee_Addresses;
+31          infile datalines dsd; length City $20;
+32          input Employee_ID City :$20.;
+33         datalines;
+40         ;
+41         run;
+NOTE: DATA ORION.EMPLOYEE_ADDRESSES
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.EMPLOYEE_ADDRESSES has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         data orion.Employee_donations;
+43          infile datalines dsd; length Recipients $50;
+44          input Employee_ID Recipients :$50. Qtr1 Qtr2 Qtr3 Qtr4;
+45         datalines;
+51         ;
+52         run;
+NOTE: DATA ORION.EMPLOYEE_DONATIONS
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.EMPLOYEE_DONATIONS has 5 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         /* 6. Subsetting Data Using the ESCAPE Clause*/
+55         libname orion ".";
+NOTE: Library ORION assigned path=..
+56         proc sql;
+57         title '90% Donations to A Single Company';
+58         create table work.Employee_donations as
+59
+60          select Employee_ID, Recipients
+61          from orion.Employee_donations
+62          where  Recipients like '%Inc. 90/%' escape '/' ;
+63          quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.EMPLOYEE_DONATIONS created, with 4 rows and 2 columns.
+NOTE: PROC SQL statement used.
+64
+65          proc print data=work.Employee_donations;
+66          run;
+NOTE: PROC PRINT data=WORK.EMPLOYEE_DONATIONS
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.EMPLOYEE_DONATIONS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67         title;

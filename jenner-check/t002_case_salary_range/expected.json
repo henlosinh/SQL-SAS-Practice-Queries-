@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-02T06:01:52.525636Z",
+  "_captured_run_id": "r_a87e9949aeb745be9a0138dbe833efd8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.STAFF created, with 7 rows and 4 columns.",
+    "NOTE: PROC PRINT data=WORK.STAFF"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

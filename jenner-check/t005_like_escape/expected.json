@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-02T06:01:55.966347Z",
+  "_captured_run_id": "r_bfe88b1615784e11a36f56a02f73c820",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.EMPLOYEE_DONATIONS created, with 4 rows and 2 columns.",
+    "NOTE: PROC PRINT data=WORK.EMPLOYEE_DONATIONS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-02T06:01:55.144103Z",
+  "_captured_run_id": "r_066da7e217c44f95b0b6c2e1162ded55",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ORION.EMPLOYEE_PAYROLL has 6 observations and 4 variables.",
+    "NOTE: The data set ORION.STAFF has 8 observations and 3 variables.",
+    "NOTE: The data set ORION.EMPLOYEE_ADDRESSES has 6 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

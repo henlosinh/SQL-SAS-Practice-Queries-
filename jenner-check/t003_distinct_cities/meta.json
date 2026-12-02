@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_distinct_cities",
+  "source_file": "Practice SQL-SAS Basic Queries .sas",
+  "source_blob_sha": "744e6641d34580fddc9d5cf33591828488bfa964",
+  "source_commit": "ad5d7a23d58eb7507f22323fb8d627a7b33b7428",
+  "notes": "Original PROC SQL block unchanged apart from the libname path; the orion tables it reads are mocked in autoexec.sas with a few rows."
+}
